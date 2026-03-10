@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h1>메인 페이지</h1>
+
+<div th:if="${#authorization.expression('isAnonymous()')}">
+    <a href="/login">로그인</a>
+</div>
+
+<div th:if="${#authorization.expression('isAuthenticated()')}">
+    <p>환영합니다!</p>
+    <a href="/logout">로그아웃</a>
+</div>
+
+<hr>
+
+<a href="/product/list">제품 목록</a><br>
+<a href="/product/add">제품 추가</a><br>
+<a href="/member/list">회원 목록</a><br>
+<a href="/member/detail">회원 상세</a>
+
+</body>
+</html>
